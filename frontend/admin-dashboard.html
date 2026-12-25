@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — HireHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar" class="navbar"></div>
+
+<div class="dash-header">
+    <div class="container">
+        <div>
+            <h2 style="color:#fff;">Employer Dashboard</h2>
+            <p>Post openings and manage applicants.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openJobModal()">+ Post a Job</button>
+    </div>
+</div>
+
+<div class="container dash-body">
+    <div class="stat-cards" id="statCards"></div>
+
+    <div class="dash-tabs">
+        <button class="active" id="tabJobs" onclick="switchTab('jobs')">My Job Postings</button>
+        <button id="tabApplicants" onclick="switchTab('applicants')">Applicants</button>
+    </div>
+
+    <div id="jobsPanel"><p class="spinner-text">Loading...</p></div>
+    <div id="applicantsPanel" style="display:none;"></div>
+</div>
+
+<!-- Job Post/Edit Modal -->
+<div id="jobModal" style="display:none; position:fixed; inset:0; background:rgba(18,31,58,0.5); z-index:100; align-items:center; justify-content:center; padding:20px;">
+    <div class="card-box" style="max-width:640px; width:100%; max-height:88vh; overflow-y:auto;">
+        <h2 id="modalTitle">Post a New Job</h2>
+        <div id="jobFormError"></div>
+        <form id="jobForm">
+            <input type="hidden" id="jobId">
+            <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" id="title" required placeholder="e.g. Senior Backend Engineer">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location" required placeholder="e.g. Bangalore, India">
+                </div>
+                <div class="form-group">
+                    <label>Job Type</label>
+                    <select id="jobType" required>
+                        <option value="FULL_TIME">Full-time</option>
+                        <option value="PART_TIME">Part-time</option>
+                        <option value="INTERNSHIP">Internship</option>
+                        <option value="CONTRACT">Contract</option>
+                        <option value="REMOTE">Remote</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="category" placeholder="e.g. Information Technology">
+                </div>
+                <div class="form-group">
+                    <label>Experience Required</label>
+                    <input type="text" id="experienceRequired" placeholder="e.g. 2-4 years">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Min Salary (₹/year)</label>
+                    <input type="number" id="salaryMin" placeholder="e.g. 600000">
+                </div>
+                <div class="form-group">
+                    <label>Max Salary (₹/year)</label>
+                    <input type="number" id="salaryMax" placeholder="e.g. 1200000">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Vacancies</label>
+                    <input type="number" id="vacancies" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Application Deadline</label>
+                    <input type="date" id="applicationDeadline">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Skills Required</label>
+                <input type="text" id="skillsRequired" placeholder="e.g. Java, Spring Boot, MySQL">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="description" required placeholder="Role overview, day-to-day work..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Requirements</label>
+                <textarea id="requirements" placeholder="Must-have qualifications..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Responsibilities</label>
+                <textarea id="responsibilities" placeholder="Key responsibilities..."></textarea>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:8px;">
+                <button type="submit" class="btn btn-primary" id="saveJobBtn">Save Job</button>
+                <button type="button" class="btn btn-ghost" onclick="closeJobModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

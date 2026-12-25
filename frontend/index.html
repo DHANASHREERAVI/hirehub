@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HireHub — Find your next role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar" class="navbar"></div>
+
+<section class="hero">
+    <div class="container">
+        <span class="eyebrow">2,400+ open roles</span>
+        <h1>Find a job that actually fits.</h1>
+        <p>Search openings from real companies, filter by what matters to you, and apply in a couple of clicks.</p>
+
+        <form class="search-bar" id="searchForm">
+            <input type="text" id="keyword" placeholder="Job title, keyword...">
+            <input type="text" id="location" placeholder="Location">
+            <select id="jobType">
+                <option value="">All types</option>
+                <option value="FULL_TIME">Full-time</option>
+                <option value="PART_TIME">Part-time</option>
+                <option value="INTERNSHIP">Internship</option>
+                <option value="CONTRACT">Contract</option>
+                <option value="REMOTE">Remote</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+</section>
+
+<div class="container">
+    <div class="job-layout">
+        <aside class="filters-panel">
+            <h3>Refine results</h3>
+            <div class="filter-group">
+                <label>Category</label>
+                <input type="text" id="filterCategory" placeholder="e.g. Information Technology">
+            </div>
+            <div class="filter-group">
+                <label>Job Type</label>
+                <select id="filterJobType">
+                    <option value="">All types</option>
+                    <option value="FULL_TIME">Full-time</option>
+                    <option value="PART_TIME">Part-time</option>
+                    <option value="INTERNSHIP">Internship</option>
+                    <option value="CONTRACT">Contract</option>
+                    <option value="REMOTE">Remote</option>
+                </select>
+            </div>
+            <button class="btn btn-dark btn-block" id="applyFiltersBtn">Apply Filters</button>
+        </aside>
+
+        <main>
+            <div class="results-header">
+                <h2>Open positions</h2>
+                <span id="resultCount"></span>
+            </div>
+            <div id="jobList">
+                <p class="spinner-text">Loading jobs...</p>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer>&copy; 2026 HireHub. Built as a full-stack portfolio project.</footer>
+
+<script src="js/api.js"></script>
+<script src="js/jobs.js"></script>
+</body>
+</html>
